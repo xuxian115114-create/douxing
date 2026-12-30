@@ -1,4 +1,4 @@
-# fly.toml app configuration file generated for douxing on 2026-12-30T04:35:15Z
+# fly.toml app configuration file generated for douxing on 2026-12-30T04:49:54Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
@@ -7,10 +7,11 @@ app = 'douxing'
 primary_region = 'iad'
 
 [build]
+
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = 'stop'
+  auto_stop_machines = true
   auto_start_machines = true
   min_machines_running = 0
   processes = ['app']
@@ -19,3 +20,11 @@ primary_region = 'iad'
   memory = '1gb'
   cpu_kind = 'shared'
   cpus = 1
+
+[[vm]]
+  memory = '2gb'
+  cpu_kind = 'shared'
+  cpus = 2
+  memory_mb = 2048
+  processes = ['app']
+  size = 'shared-cpu-2x'
